@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Demo Project API",
+    "_postman_id": "c3b5e9e5-0000-0000-0000-000000000000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Demo\", \"author\": \"Alice\", \"published_date\": \"2024-01-01\"}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/books/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Weather (Mumbai)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather/?lat=19.076&lon=72.8777&city=Mumbai",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "weather",
+            ""
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "19.076"
+            },
+            {
+              "key": "lon",
+              "value": "72.8777"
+            },
+            {
+              "key": "city",
+              "value": "Mumbai"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/report/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "report",
+            ""
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
