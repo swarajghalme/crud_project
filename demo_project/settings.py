@@ -1,26 +1,76 @@
+# import environ
+# import os
+# from pathlib import Path
+#
+# BASE_DIR = Path(__file__).resolve().parent.parent
+#
+# # Initialize environment
+# env = environ.Env(
+#     DEBUG=(bool, False),
+#     USE_SQLITE=(bool, False),
+# )
+# environ.Env.read_env(BASE_DIR / ".env")  # 👈 Load .env file
+#
+# # Security
+# SECRET_KEY = env("SECRET_KEY", default="fallback-secret-key")
+# DEBUG = env.bool("DEBUG", default=True)
+# ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"])
+#
+# # Database
+# if env.bool("USE_SQLITE", default=True):
+#     DATABASES = {
+#         "default": {
+#             "ENGINE": "django.db.backends.sqlite3",
+#             "NAME": BASE_DIR / "db.sqlite3",
+#         }
+#     }
+# else:
+#     DATABASES = {
+#         "default": {
+#             "ENGINE": "django.db.backends.postgresql",
+#             "NAME": env("POSTGRES_DB"),
+#             "USER": env("POSTGRES_USER"),
+#             "PASSWORD": env("POSTGRES_PASSWORD"),
+#             "HOST": env("POSTGRES_HOST"),
+#             "PORT": env("POSTGRES_PORT"),
+#         }
+#     }
+import environ
 import os
 from pathlib import Path
-from dotenv import load_dotenv
-
-load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-me")
-DEBUG = os.getenv("DEBUG", "1") == "1"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
+# Initialize environment
+env = environ.Env(
+    DEBUG=(bool, False),
+    USE_SQLITE=(bool, False),
+)
+environ.Env.read_env(BASE_DIR / ".env")  # 👈 Load .env file
 
+# Security
+SECRET_KEY = env("SECRET_KEY", default="fallback-secret-key")
+DEBUG = env.bool("DEBUG", default=True)
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"])
+
+# Installed apps
 INSTALLED_APPS = [
+    # Django apps
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
+    # Third-party
     "rest_framework",
-    "core",
+
+    # Local app
+    "crud",
 ]
 
+# Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -31,12 +81,14 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# Root URL configuration
 ROOT_URLCONF = "demo_project.urls"
 
+# Templates
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [BASE_DIR / "templates"],  # 👈 You can put templates here
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -51,7 +103,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "demo_project.wsgi.application"
 
-if os.getenv("USE_SQLITE", "0") == "1":
+# Database
+if env.bool("USE_SQLITE", default=True):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -62,27 +115,31 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.getenv("POSTGRES_DB", "demo_db"),
-            "USER": os.getenv("POSTGRES_USER", "postgres"),
-            "PASSWORD": os.getenv("POSTGRES_PASSWORD", "postgres"),
-            "HOST": os.getenv("POSTGRES_HOST", "localhost"),
-            "PORT": os.getenv("POSTGRES_PORT", "5432"),
+            "NAME": env("POSTGRES_DB"),
+            "USER": env("POSTGRES_USER"),
+            "PASSWORD": env("POSTGRES_PASSWORD"),
+            "HOST": env("POSTGRES_HOST"),
+            "PORT": env("POSTGRES_PORT"),
         }
     }
 
+# Password validation
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# Internationalization
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "Asia/Kolkata"
+TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+# Static files
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+#STATICFILES_DIRS = [BASE_DIR / "static"]
 
+# Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-REST_FRAMEWORK = {
-    "DEFAULT_RENDERER_CLASSES": [
-        "rest_framework.renderers.JSONRenderer",
-        "rest_framework.renderers.BrowsableAPIRenderer",
-    ]
-}

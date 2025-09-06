@@ -1,12 +1,14 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import BookViewSet, weather, report
-
-router = DefaultRouter()
-router.register(r"books", BookViewSet, basename="book")
+from django.urls import path
+from .views import (
+    BookListCreateView,
+    BookDetailView,
+    weather,
+    report,
+)
 
 urlpatterns = [
-    path("", include(router.urls)),
+    path("books/", BookListCreateView.as_view(), name="book-list"),
+    path("books/<int:pk>/", BookDetailView.as_view(), name="book-detail"),
     path("weather/", weather, name="weather"),
     path("report/", report, name="report"),
 ]
